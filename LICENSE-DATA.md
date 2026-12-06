@@ -62,10 +62,10 @@ Two groups of files in `data/raw/` were compiled by the author
 
 | File | Source | License | Citation and notes |
 |---|---|---|---|
-| `nasalsabila-colloquial-indonesian-lexicon.csv` | https://github.com/nasalsabila/kamus-alay | No license file in the repository (checked 7 December 2026) | Salsabila, Ali, Yosef and Ade, "Colloquial Indonesian Lexicon". Publication: https://ieeexplore.ieee.org/abstract/document/8629151 |
-| `okkyibrohim-kamusalay.csv` | https://github.com/okkyibrohim/id-abusive-language-detection | CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International) | Ibrohim, M.O. and Budi, I., "A Dataset and Preliminaries Study for Abusive Language Detection in Indonesian Social Media", Procedia Computer Science 2018, volume 135, pages 222-229. The authors write that the dataset can be used for free, but publications using it must cite this paper. |
-| `raflya16-curated-indonesia-lexicon.xlsx` | https://data.mendeley.com/datasets/mrfc9mb2yt/1 | Not stated on the dataset page (checked 7 December 2026) | "Indonesian Regional Slang", Raflya16, Mendeley Data, 21 January 2026, DOI: 10.17632/mrfc9mb2yt.1 |
-| `fajri91-inset-negatif.csv`, `fajri91-inset-positif.csv` | https://github.com/fajri91/InSet | No license file in the repository (checked 7 December 2026) | Fajri Koto and Gemala Y. Rahmaningtyas, "InSet Lexicon: Evaluation of a Word List for Indonesian Sentiment Analysis in Microblogs", 21st International Conference on Asian Language Processing (IALP), Singapore, December 2017. The InSet lexicon holds 3,609 positive words and 6,609 negative words, with weights from -5 to +5. |
+| `nasalsabila-colloquial-indonesian-lexicon.csv` | https://github.com/nasalsabila/kamus-alay | No license file in the repository (checked 7 December 2026) | Salsabila, Winatmoko, Septiandri and Jamal, "Colloquial Indonesian Lexicon", 2018 International Conference on Asian Language Processing (IALP), DOI: 10.1109/IALP.2018.8629151 |
+| `okkyibrohim-kamusalay.csv` | https://github.com/okkyibrohim/id-abusive-language-detection | CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International) | Ibrohim, M.O. and Budi, I., "A Dataset and Preliminaries Study for Abusive Language Detection in Indonesian Social Media", Procedia Computer Science 2018, volume 135, pages 222-229, DOI: 10.1016/j.procs.2018.08.169. The authors write that the dataset can be used for free, but publications using it must cite this paper. |
+| `raflya16-curated-indonesia-lexicon.xlsx` | https://data.mendeley.com/datasets/mrfc9mb2yt/1 | CC BY 4.0 (Creative Commons Attribution 4.0 International, verified through DataCite metadata for DOI 10.17632/mrfc9mb2yt.1) | "Indonesian Regional Slang", Raflya16, Mendeley Data, 21 January 2026, DOI: 10.17632/mrfc9mb2yt.1 |
+| `fajri91-inset-negatif.csv`, `fajri91-inset-positif.csv` | https://github.com/fajri91/InSet | No license file in the repository (checked 7 December 2026) | Fajri Koto and Gemala Y. Rahmaningtyas, "InSet Lexicon: Evaluation of a Word List for Indonesian Sentiment Analysis in Microblogs", 21st International Conference on Asian Language Processing (IALP), Singapore, December 2017, DOI: 10.1109/IALP.2017.8300625. The InSet lexicon holds 3,609 positive words and 6,609 negative words, with weights from -5 to +5. |
 | `klikindomaret_marsep26.csv` | KlikIndomaret app reviews collected by the author with google-play-scraper (pypi.org/project/google-play-scraper), covering 1 March 2026 to 30 September 2026 (6,192 rows with `ulasan`, `rating`, and `tglwkt`, verified in the file: earliest review 2026-03-01 02:09:12, latest 2026-09-30 23:25:39) | Not applicable | User review data, used for this thesis research. |
 
 ## Notes on reuse
@@ -76,12 +76,7 @@ Two groups of files in `data/raw/` were compiled by the author
   purposes (a thesis), and attribution is given above. If data derived
   from that dictionary is shared outside this repository, check the
   share-alike obligation first.
-- Three other sources (nasalsabila, fajri91/InSet, and Mendeley Raflya16)
-  state no explicit license at their origin. That means there is no
-  written permission for reuse. Those files are used here with attribution
-  and citation, for this thesis research. Before publishing them again or
-  using this repository outside the thesis, contact the data owners or
-  confirm permission.
+- Three other sources (nasalsabila and fajri91/InSet) state no explicit license at their origin. That means there is no written permission for reuse. Those files are used here with attribution and citation, for this thesis research. Before publishing them again or using this repository outside the thesis, contact the data owners or confirm permission. The Mendeley Raflya16 dataset is CC BY 4.0, so it only requires attribution.
 - The author-compiled files (`fmjawahir-inset-*.csv` and `slangcj.csv`)
   are the author's work. Their reuse follows the data license of this
   repository (CC BY-NC-SA 4.0, stated above).

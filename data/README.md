@@ -8,7 +8,7 @@ from the original dataset (Google Drive, folder `skripsi/data`).
 | `klikindomaret_marsep26.csv` | 6,192 KlikIndomaret app reviews: `ulasan` (review text), `rating` (1-5 stars), `tglwkt` (date) | Reviews and Rating labelling | Collected by the author with google-play-scraper (pypi.org/project/google-play-scraper), 1 March 2026 to 30 September 2026 (verified in the file: earliest review 2026-03-01 02:09:12, latest 2026-09-30 23:25:39) |
 | `nasalsabila-colloquial-indonesian-lexicon.csv` | Slang -> formal Indonesian lexicon | Slang normalisation | nasalsabila/kamus-alay (no licence stated) |
 | `okkyibrohim-kamusalay.csv` | Slang -> formal Indonesian lexicon | Slang normalisation | okkyibrohim/id-abusive-language-detection (CC BY-NC-SA 4.0) |
-| `raflya16-curated-indonesia-lexicon.xlsx` | Slang -> formal Indonesian lexicon | Slang normalisation | Raflya16, Mendeley Data (DOI 10.17632/mrfc9mb2yt.1, no licence stated) |
+| `raflya16-curated-indonesia-lexicon.xlsx` | Slang -> formal Indonesian lexicon | Slang normalisation | Raflya16, Mendeley Data (DOI 10.17632/mrfc9mb2yt.1, CC BY 4.0) |
 | `slangcj.csv` | Slang -> formal Indonesian lexicon | Slang normalisation | **Compiled by the author (fmjawahir)** - see Provenance below |
 | `fmjawahir-inset-negatif.csv` | InSet lexicon, negative words: `word`, `weight` (negative) | InSet labelling | **Compiled by the author (fmjawahir)** - see Provenance below |
 | `fmjawahir-inset-positif.csv` | InSet lexicon, positive words: `word`, `weight` (positive) | InSet labelling | **Compiled by the author (fmjawahir)** - see Provenance below |
@@ -29,10 +29,10 @@ Full attribution and licence notes live in `../LICENSE-DATA.md`.
   (InSet and the `In-dictionary` column of the nasalsabila lexicon), so
   some equivalents are debatable.
 - **Third-party files.** `okkyibrohim-kamusalay.csv` is CC BY-NC-SA 4.0
-  (attribution, non-commercial, share-alike), the nasalsabila, fajri91
-  InSet and Mendeley Raflya16 sources state no explicit licence, so they
-  are used here with attribution and citation for this thesis - check
-  permissions before redistributing them outside it.
+  (attribution, non-commercial, share-alike), the nasalsabila and fajri91
+  InSet sources state no explicit licence, the Mendeley Raflya16 source
+  is CC BY 4.0, so they are used here with attribution and citation for
+  this thesis - check permissions before redistributing them outside it.
 
 The four slang lexicons are combined into one slang dictionary in
 `src/preprocessing.py` (`load_slang_dict`). The four InSet lexicons are
