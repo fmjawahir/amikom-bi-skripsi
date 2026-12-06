@@ -1,0 +1,12 @@
+# Pinned to the versions verified in the project virtual environment.
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+Sastrawi==1.0.1
+matplotlib==3.11.2
+seaborn==0.13.2
+openpyxl==3.1.5
+jupyter==1.1.1
+nbconvert==7.17.2
+streamlit==1.68.0
