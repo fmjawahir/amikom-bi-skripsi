@@ -134,3 +134,20 @@ Outputs go to `outputs/`: `comparison.csv` (one row per run),
 └── notebooks/
     └── SKRIPSI-KLIKINDOMARET-NB.ipynb
 ```
+
+## Deploy ke Streamlit Community Cloud
+
+1. Buat repository baru di GitHub, lalu dari folder proyek ini:
+   ```bash
+   git remote add origin https://github.com/<username>/<repo>.git
+   git push -u origin main
+   ```
+2. Buka [share.streamlit.io](https://share.streamlit.io), sign in dengan GitHub,
+   **New app** → pilih repository, branch `main`, main file `app.py`.
+3. Di **Advanced settings**, pilih Python **3.12** (versi yang dipakai proyek ini).
+4. Klik **Deploy**. App mendapat alamat `https://<app>.streamlit.app`.
+
+Catatan: `data/processed/dataset.csv` dan `outputs/comparison.csv` sengaja
+di-commit (pengecualian di `.gitignore`) karena `app.py` membacanya saat
+startup. Kalau preprocessing berubah, jalankan ulang `python main.py` dan
+commit kedua file itu lagi.
