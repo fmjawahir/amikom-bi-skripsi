@@ -1,7 +1,7 @@
 # Sentiment Analysis of KlikIndomaret App Reviews with Naive Bayes
 
 Skripsi project: classify Indonesian app reviews of KlikIndomaret as
-**positif** or **negatif** using Multinomial Naive Bayes — and compare
+**positif** or **negatif** using Multinomial Naive Bayes - and compare
 two ways of labelling the reviews and two resampling conditions.
 
 **Thesis focus:** compare **InSet lexicon labelling** vs **Rating/star
@@ -20,10 +20,10 @@ labelling or from SMOTE, not from the model.
    belum / enggak / tanpa / kurang` get a `NEG_` prefix, e.g.
    `tidak bagus` becomes `tidak NEG_bagus`, so the classifier can tell
    it apart from `bagus`. After this step there are **5,579 reviews**.
-2. **Labelling — Rating:** rating 1-2 → negatif, 3 → netral (dropped),
+2. **Labelling - Rating:** rating 1-2 → negatif, 3 → netral (dropped),
    4-5 → positif. Binary dataset: **5,276 reviews** (positif 962,
    negatif 4,314).
-3. **Labelling — InSet lexicon:** four InSet lexicon files are combined
+3. **Labelling - InSet lexicon:** four InSet lexicon files are combined
    into one word → weight dictionary (a word with both positive and
    negative weights takes their sum, otherwise their rounded mean).
    Each review is scored on its **stemmed text without `NEG_` prefixes**
@@ -42,7 +42,7 @@ All settings live in `config.py`. The code is in `src/` (3 small
 modules), `main.py` runs the four experiments in a loop, and
 `notebooks/` has the same pipeline as a notebook.
 
-## Results — 2 labellings x 2 SMOTE = 4 runs
+## Results - 2 labellings x 2 SMOTE = 4 runs
 
 | Labelling | SMOTE | n (test) | CV 5-fold F1-macro | Accuracy | F1-macro |
 |---|---|---|---|---|---|
@@ -52,26 +52,69 @@ modules), `main.py` runs the four experiments in a loop, and
 | InSet | without | 5,377 (1,076) | 0.5942 ± 0.0182 | 0.8550 | 0.6051 |
 
 Per-class detail (best run, Rating + SMOTE): negatif precision /
-recall / F1 = 0.9535 / 0.9745 / 0.9639; positif = 0.8736 / 0.7876 /
+recall / F1 = 0.9535 / 0.9745 / 0.9639, positif = 0.8736 / 0.7876 /
 0.8283. Confusion matrix (rows = actual, columns = predicted,
 [negatif, positif]): `[[841, 22], [41, 152]]`.
 
 Two findings:
 
 - **Rating labelling wins.** With SMOTE it beats InSet by 0.05
-  F1-macro (0.8961 vs 0.8492); without SMOTE by 0.12 (0.7211 vs
+  F1-macro (0.8961 vs 0.8492), without SMOTE by 0.12 (0.7211 vs
   0.6051). The lexicon score often disagrees with the stars the
-  reviewer gave — 298 reviews that are negatif by Rating are positif
-  by InSet, and 304 that are positif by Rating are negatif by InSet —
+  reviewer gave - 298 reviews that are negatif by Rating are positif
+  by InSet, and 304 that are positif by Rating are negatif by InSet -
   and many review words are not in the lexicon at all, or their stemmed
   form does not match the unstemmed lexicon word. So InSet labels carry
   noise that Rating labels do not.
 - **SMOTE helps a lot, for both labellings.** Rating F1-macro rises
-  from 0.7211 to 0.8961 (+0.175); InSet from 0.6051 to 0.8492 (+0.244).
+  from 0.7211 to 0.8961 (+0.175), InSet from 0.6051 to 0.8492 (+0.244).
   Without SMOTE, alpha=2.0 smooths so heavily that the model almost
   never predicts positif (recall positif 0.347 for Rating, 0.170 for
-  InSet) — the minority class (962 / 939 positive reviews) is drowned
+  InSet) - the minority class (962 / 939 positive reviews) is drowned
   out. Balancing the classes first lets the large alpha work.
+
+## Pipeline flowchart
+
+The same 10-step pipeline as the figure in `outputs/flowchart.png`
+(local-only, not committed), rendered here as Mermaid so it shows on
+GitHub and stays in version control.
+
+```mermaid
+flowchart TD
+    A["1 - Data collection<br/>6,192 KlikIndomaret reviews (ulasan, rating, tglwkt)<br/>google-play-scraper, 1 Mar to 30 Sep 2026<br/>plus 4 slang lexicons and 4 InSet lexicon files"]
+    B["2 - Preprocessing<br/>lowercase, clean URLs and punctuation, dedup to 5,824<br/>slang normalisation, Sastrawi stopwords and stemming<br/>dedup and drop conflicting labels to 5,579 reviews<br/>NEG marking AFTER stemming (scope 2): tidak bagus to tidak NEG_bagus"]
+    C["3 - Labelling - two schemes, same reviews"]
+    R["Rating / star<br/>1-2 to negatif, 3 to netral (dropped), 4-5 to positif<br/>Binary: 5,276 (962 positif, 4,314 negatif)"]
+    I["InSet lexicon<br/>score is the sum of word weights on stemmed text (no NEG_)<br/>above 0 to positif, below 0 to negatif, 0 to netral (dropped)<br/>Binary: 5,377 (939 positif, 4,438 negatif)"]
+    D["4 - Train-test split<br/>Stratified 80:20, random_state 42, separately per dataset"]
+    E["5 - Feature extraction - TF-IDF<br/>Word (1, 3), min_df 2, max_df 0.75, sublinear, L2 norm"]
+    F["6 - Resampling - two conditions"]
+    S1["With SMOTE<br/>SMOTE k=3, inside pipeline, fitted on train only"]
+    S2["Without SMOTE<br/>No resampling, class imbalance kept as-is"]
+    G["7 - Model - same for all 4 runs<br/>Multinomial Naive Bayes (alpha 2.0)"]
+    H["8 - Evaluation<br/>Accuracy, Precision, Recall, F1-macro<br/>5-fold CV F1-macro (train), Confusion matrix (test)"]
+    J["9 - Results - 4 runs<br/>Rating with SMOTE: 0.9403 accuracy, 0.8961 F1-macro (best)<br/>Rating without SMOTE: 0.8788 accuracy, 0.7211 F1-macro<br/>InSet with SMOTE: 0.9126 accuracy, 0.8492 F1-macro<br/>InSet without SMOTE: 0.8550 accuracy, 0.6051 F1-macro"]
+    K["10 - Conclusion<br/>Rating labelling wins on both SMOTE conditions<br/>SMOTE helps both: Rating F1 plus 0.175, InSet F1 plus 0.244"]
+    A --> B --> C
+    C --> R
+    C --> I
+    R --> D
+    I --> D
+    D --> E --> F
+    F --> S1
+    F --> S2
+    S1 --> G
+    S2 --> G
+    G --> H --> J --> K
+    classDef rating fill:#dbeafe,stroke:#1d4ed8
+    classDef inset fill:#ffedd5,stroke:#c2410c
+    classDef smote fill:#dcfce7,stroke:#15803d
+    classDef result fill:#fef3c7,stroke:#b45309
+    class R rating
+    class I inset
+    class S1 smote
+    class J,K result
+```
 
 ## Limitations
 
@@ -81,7 +124,7 @@ correctly (19 of the 63 errors). Their text reads like rating-1
 complaints ("banyak promo sayangnya lemot parah"), so from text alone
 the model cannot tell a 4-star complaint from a 1-star complaint. On
 the Rating labelling, the F1-macro ceiling for this Naive Bayes setup
-is about **0.90** — reaching higher would need a labelling revision
+is about **0.90** - reaching higher would need a labelling revision
 (audit the rating-4 reviews) or more positive training data, not more
 model tuning.
 
@@ -121,6 +164,8 @@ Outputs go to `outputs/`: `comparison.csv` (one row per run),
 ```
 .
 ├── README.md
+├── LICENSE              # MIT, lisensi kode program
+├── LICENSE-DATA.md      # CC BY-NC-SA 4.0, lisensi data dan atribusi
 ├── requirements.txt
 ├── config.py            # all settings in one place
 ├── main.py              # load -> preprocess -> label -> 4 runs -> evaluate
@@ -134,6 +179,18 @@ Outputs go to `outputs/`: `comparison.csv` (one row per run),
 └── notebooks/
     └── SKRIPSI-KLIKINDOMARET-NB.ipynb
 ```
+
+## Lisensi dan atribusi data
+
+Repo ini memakai dua lisensi yang terpisah. Kode program memakai MIT
+([`LICENSE`](LICENSE)). Data memakai CC BY-NC-SA 4.0
+([`LICENSE-DATA.md`](LICENSE-DATA.md)). Atribusi lengkap dan kutipan untuk
+setiap file di `data/raw/` ada di `LICENSE-DATA.md`. Data mentah berasal
+dari empat sumber publik dan dua file susunan penulis
+(`fmjawahir-inset-*.csv` dan `slangcj.csv`). Kamus alay okkyibrohim
+sendiri berlisensi CC BY-NC-SA 4.0 (non-komersial, atribusi, dan
+share-alike). Tiga sumber lain (nasalsabila, fajri91/InSet, dan Mendeley
+Raflya16) tidak mencantumkan lisensi eksplisit.
 
 ## Deploy ke Streamlit Community Cloud
 

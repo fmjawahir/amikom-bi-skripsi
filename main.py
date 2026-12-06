@@ -64,7 +64,7 @@ def plot_confusion_matrix(confusion_matrix, title, path):
 def run_experiment(df, label_column, use_smote):
     """Run one labelling x SMOTE combination.
 
-    ``df`` is the full processed frame; the binary dataset for this
+    ``df`` is the full processed frame, the binary dataset for this
     labelling is built here (neutral reviews dropped), then split
     stratified 80:20 with the same seed as every other run.
     Returns (metrics dict, predictions frame).

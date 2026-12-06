@@ -7,7 +7,7 @@ The app reuses the project's own code (src/preprocessing.py and
 src/model.py), so the demo can never drift from the thesis pipeline:
 clean -> slang -> stopwords -> stemming -> NEG marking -> TF-IDF ->
 [SMOTE] -> MultinomialNB(alpha=2.0). The model is trained on the
-training split only; the test metrics shown are the verified numbers
+training split only, the test metrics shown are the verified numbers
 from outputs/comparison.csv.
 """
 
@@ -78,7 +78,7 @@ def preprocess_one(raw_text, slang_dict, stopwords, stemmer):
 
 def main():
     st.set_page_config(page_title="KlikIndomaret Sentiment Demo", layout="centered")
-    st.title("KlikIndomaret — Analisis Sentimen")
+    st.title("KlikIndomaret - Analisis Sentimen")
     st.write(
         "Demo klasifikasi ulasan aplikasi KlikIndomaret dengan "
         "Multinomial Naive Bayes (TF-IDF (1,3), alpha = 2.0). "
@@ -113,9 +113,9 @@ def main():
         prob = {cls: float(proba[i]) for i, cls in enumerate(classes)}
 
         if prediction == "positif":
-            st.success(f"**Positif** — probabilitas {prob['positif']:.2%}")
+            st.success(f"**Positif** - probabilitas {prob['positif']:.2%}")
         else:
-            st.error(f"**Negatif** — probabilitas {prob['negatif']:.2%}")
+            st.error(f"**Negatif** - probabilitas {prob['negatif']:.2%}")
         st.progress(prob[prediction])
         st.write(f"Probabilitas negatif: {prob['negatif']:.2%} | positif: {prob['positif']:.2%}")
 
@@ -123,7 +123,7 @@ def main():
             st.code(f"stemmed : {stemmed}\nmodel   : {processed}", language="text")
 
     st.divider()
-    st.subheader("Hasil terverifikasi — 4 run")
+    st.subheader("Hasil terverifikasi - 4 run")
     comparison = pd.read_csv(PROJECT_ROOT / "outputs" / "comparison.csv")
     comparison = comparison.rename(
         columns={"labelling": "Pelabelan", "smote": "SMOTE",
@@ -135,7 +135,7 @@ def main():
         hide_index=True, width="stretch",
     )
     st.caption(
-        "Rating menang pada kedua kondisi SMOTE; SMOTE menaikkan F1-macro "
+        "Rating menang pada kedua kondisi SMOTE, SMOTE menaikkan F1-macro "
         "+0,175 (Rating) dan +0,244 (InSet)."
     )
 

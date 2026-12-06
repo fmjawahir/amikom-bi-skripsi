@@ -1,7 +1,7 @@
 """All settings for the project, in one place.
 
 Data location: in Google Colab the raw files live in
-``/content/drive/MyDrive/skripsi/data`` (after mounting Drive); locally
+``/content/drive/MyDrive/skripsi/data`` (after mounting Drive), locally
 they live in ``data/raw`` next to this file. ``DATA_DIR`` picks the first
 location that exists, so the same code runs in both places. Set the
 ``SKRIPSI_DATA_DIR`` environment variable to override it.

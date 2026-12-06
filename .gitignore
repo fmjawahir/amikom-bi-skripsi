@@ -12,3 +12,7 @@ outputs/*
 !outputs/metrics.json
 !outputs/comparison.csv
 .ipynb_checkpoints/
+# Exam prep and figures are local-only, not part of the repo
+LATIHAN-SIDANG-JAWABAN-PENGUJI.pdf
+outputs/flowchart.png
+outputs/flowchart.pdf

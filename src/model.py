@@ -1,9 +1,9 @@
 """The model: TF-IDF -> MultinomialNB, with or without SMOTE.
 
 The model is identical for every run in the comparison (Rating vs InSet
-labelling, with vs without SMOTE) — only the labels and the SMOTE step
+labelling, with vs without SMOTE) - only the labels and the SMOTE step
 change. SMOTE sits inside the pipeline, so in cross-validation it is
-fitted on each training fold only — the validation fold never leaks
+fitted on each training fold only - the validation fold never leaks
 into the synthetic samples. The same pipeline is used for
 cross-validation and for the final fit on the full training set.
 """
@@ -27,7 +27,7 @@ from config import CLASSES, NB_ALPHA, RANDOM_STATE, SMOTE_PARAMS, TFIDF_PARAMS
 def build_pipeline(use_smote=True):
     """TF-IDF (word 1-3 grams) -> [SMOTE] -> MultinomialNB.
 
-    The SMOTE step is included only when ``use_smote`` is True; the
+    The SMOTE step is included only when ``use_smote`` is True, the
     TF-IDF and MultinomialNB steps are the same either way.
     """
     steps = [("tfidf", TfidfVectorizer(**TFIDF_PARAMS))]

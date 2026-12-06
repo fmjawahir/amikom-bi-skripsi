@@ -26,7 +26,7 @@ def load_inset_lexicon(data_dir):
 
     A word can appear in several files with different weights. All its
     weights are collected first. If a word has both a positive and a
-    negative weight anywhere, its weight is the sum of all of them;
+    negative weight anywhere, its weight is the sum of all of them,
     otherwise it is the (rounded) mean of its weights.
     """
     from pathlib import Path
