@@ -29,7 +29,8 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
 ### Why this license
 
-One source of the data in this repository, the kamus alay by okkyibrohim,
+One source of the data in this repository, the slang dictionary
+(kamus alay) by okkyibrohim,
 is already licensed CC BY-NC-SA 4.0. Data in this repository therefore
 cannot be relicensed under more permissive terms. A single MIT license
 for the whole repository would violate the non-commercial and share-alike
@@ -70,13 +71,13 @@ Two groups of files in `data/raw/` were compiled by the author
 
 ## Notes on reuse
 
-- One source, the kamus alay by okkyibrohim, is CC BY-NC-SA 4.0. Its
+- One source, the okkyibrohim slang dictionary, is CC BY-NC-SA 4.0. Its
   terms are non-commercial use, attribution, and share-alike for
   redistributed derivatives. This repository is used for non-commercial
   purposes (a thesis), and attribution is given above. If data derived
   from that dictionary is shared outside this repository, check the
   share-alike obligation first.
-- Three other sources (nasalsabila and fajri91/InSet) state no explicit license at their origin. That means there is no written permission for reuse. Those files are used here with attribution and citation, for this thesis research. Before publishing them again or using this repository outside the thesis, contact the data owners or confirm permission. The Mendeley Raflya16 dataset is CC BY 4.0, so it only requires attribution.
+- Two other sources (nasalsabila and fajri91/InSet) state no explicit license at their origin. That means there is no written permission for reuse. Those files are used here with attribution and citation, for this thesis research. Before publishing them again or using this repository outside the thesis, contact the data owners or confirm permission. The Mendeley Raflya16 dataset is CC BY 4.0, so it only requires attribution.
 - The author-compiled files (`fmjawahir-inset-*.csv` and `slangcj.csv`)
   are the author's work. Their reuse follows the data license of this
   repository (CC BY-NC-SA 4.0, stated above).
