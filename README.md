@@ -1,6 +1,6 @@
 # Sentiment Analysis of KlikIndomaret App Reviews with Naive Bayes
 
-Skripsi project: classify Indonesian app reviews of KlikIndomaret as
+Thesis project: classify Indonesian app reviews of KlikIndomaret as
 **positif** or **negatif** using Multinomial Naive Bayes - and compare
 two ways of labelling the reviews and two resampling conditions.
 
@@ -133,7 +133,7 @@ model tuning.
 ### In Google Colab
 
 Upload this whole project folder to Drive, or mount Drive so the raw
-files are at `/content/drive/MyDrive/skripsi/data`, then:
+files are at `/content/drive/MyDrive/thesis/data`, then:
 
 ```python
 !pip install -r requirements.txt
@@ -164,8 +164,8 @@ Outputs go to `outputs/`: `comparison.csv` (one row per run),
 ```
 .
 ├── README.md
-├── LICENSE              # MIT, lisensi kode program
-├── LICENSE-DATA.md      # CC BY-NC-SA 4.0, lisensi data dan atribusi
+├── LICENSE              # MIT, code license
+├── LICENSE-DATA.md      # CC BY-NC-SA 4.0, data license and attribution
 ├── requirements.txt
 ├── config.py            # all settings in one place
 ├── main.py              # load -> preprocess -> label -> 4 runs -> evaluate
@@ -180,38 +180,38 @@ Outputs go to `outputs/`: `comparison.csv` (one row per run),
     └── SKRIPSI-KLIKINDOMARET-NB.ipynb
 ```
 
-## Lisensi dan atribusi data
+## License and data attribution
 
-Repo ini memakai dua lisensi yang terpisah. Kode program memakai MIT
-([`LICENSE`](LICENSE)). Data memakai CC BY-NC-SA 4.0
-([`LICENSE-DATA.md`](LICENSE-DATA.md)). Atribusi lengkap dan kutipan untuk
-setiap file di `data/raw/` ada di `LICENSE-DATA.md`. Data mentah berasal
-dari empat sumber publik dan dua file susunan penulis
-(`fmjawahir-inset-*.csv` dan `slangcj.csv`). Kamus alay okkyibrohim
-sendiri berlisensi CC BY-NC-SA 4.0 (non-komersial, atribusi, dan
-share-alike). Dataset Raflya16 berlisensi CC BY 4.0. Dua sumber lain
-(nasalsabila dan fajri91/InSet) tidak mencantumkan lisensi eksplisit.
+This repo uses two separate licenses. The code is under MIT
+([`LICENSE`](LICENSE)). The data is under CC BY-NC-SA 4.0
+([`LICENSE-DATA.md`](LICENSE-DATA.md)). Full attribution and citations
+for every file in `data/raw/` are in `LICENSE-DATA.md`. The raw data
+comes from four public sources and two files compiled by the author
+(`fmjawahir-inset-*.csv` and `slangcj.csv`). The okkyibrohim kamus alay
+is itself licensed CC BY-NC-SA 4.0 (non-commercial, attribution, and
+share-alike). The Raflya16 dataset is licensed CC BY 4.0. Two other
+sources (nasalsabila and fajri91/InSet) state no explicit license.
 
-DOI sumber data:
+Source DOIs:
 
 - nasalsabila: [10.1109/IALP.2018.8629151](https://doi.org/10.1109/IALP.2018.8629151)
 - okkyibrohim: [10.1016/j.procs.2018.08.169](https://doi.org/10.1016/j.procs.2018.08.169)
 - raflya16: [10.17632/mrfc9mb2yt.1](https://doi.org/10.17632/mrfc9mb2yt.1)
 - fajri91: [10.1109/IALP.2017.8300625](https://doi.org/10.1109/IALP.2017.8300625)
 
-## Deploy ke Streamlit Community Cloud
+## Deploy to Streamlit Community Cloud
 
-1. Buat repository baru di GitHub, lalu dari folder proyek ini:
+1. Create a new repository on GitHub, then from this project folder:
    ```bash
    git remote add origin https://github.com/<username>/<repo>.git
    git push -u origin main
    ```
-2. Buka [share.streamlit.io](https://share.streamlit.io), sign in dengan GitHub,
-   **New app** → pilih repository, branch `main`, main file `app.py`.
-3. Di **Advanced settings**, pilih Python **3.12** (versi yang dipakai proyek ini).
-4. Klik **Deploy**. App mendapat alamat `https://<app>.streamlit.app`.
+2. Open [share.streamlit.io](https://share.streamlit.io), sign in with GitHub,
+   **New app** → choose the repository, branch `main`, main file `app.py`.
+3. In **Advanced settings**, choose Python **3.12** (the version this project uses).
+4. Click **Deploy**. The app gets an address at `https://<app>.streamlit.app`.
 
-Catatan: `data/processed/dataset.csv` dan `outputs/comparison.csv` sengaja
-di-commit (pengecualian di `.gitignore`) karena `app.py` membacanya saat
-startup. Kalau preprocessing berubah, jalankan ulang `python main.py` dan
-commit kedua file itu lagi.
+Note: `data/processed/dataset.csv` and `outputs/comparison.csv` are
+committed on purpose (an exception in `.gitignore`) because `app.py`
+reads them at startup. If preprocessing changes, rerun `python main.py`
+and commit both files again.
