@@ -189,8 +189,15 @@ setiap file di `data/raw/` ada di `LICENSE-DATA.md`. Data mentah berasal
 dari empat sumber publik dan dua file susunan penulis
 (`fmjawahir-inset-*.csv` dan `slangcj.csv`). Kamus alay okkyibrohim
 sendiri berlisensi CC BY-NC-SA 4.0 (non-komersial, atribusi, dan
-share-alike). Tiga sumber lain (nasalsabila, fajri91/InSet, dan Mendeley
-Raflya16) tidak mencantumkan lisensi eksplisit.
+share-alike). Dataset Raflya16 berlisensi CC BY 4.0. Dua sumber lain
+(nasalsabila dan fajri91/InSet) tidak mencantumkan lisensi eksplisit.
+
+DOI sumber data:
+
+- nasalsabila: [10.1109/IALP.2018.8629151](https://doi.org/10.1109/IALP.2018.8629151)
+- okkyibrohim: [10.1016/j.procs.2018.08.169](https://doi.org/10.1016/j.procs.2018.08.169)
+- raflya16: [10.17632/mrfc9mb2yt.1](https://doi.org/10.17632/mrfc9mb2yt.1)
+- fajri91: [10.1109/IALP.2017.8300625](https://doi.org/10.1109/IALP.2017.8300625)
 
 ## Deploy ke Streamlit Community Cloud
 
