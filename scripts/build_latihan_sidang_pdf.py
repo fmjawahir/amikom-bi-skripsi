@@ -28,7 +28,7 @@ TITLE = "Latihan Sidang"
 SUBTITLE = "Jawaban atas 8 Pertanyaan Penguji"
 SUBTITLE2 = "Analisis Sentimen Ulasan Aplikasi KlikIndomaret dengan Multinomial Naive Bayes"
 SUBTITLE3 = "InSet vs Rating, SMOTE vs tanpa SMOTE"
-AUTHOR = "James"
+AUTHOR = "Muhammad Jawahir Al Faqih"
 DATE = "7 Desember 2026"
 FOOTER = "Skripsi KlikIndomaret - Latihan Sidang - 7 Des 2026"
 
