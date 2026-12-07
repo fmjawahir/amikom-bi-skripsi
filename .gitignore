@@ -3,11 +3,14 @@
 .agents/skills/developing-with-streamlit
 __pycache__/
 *.pyc
-# Generated files are ignored, EXCEPT the two the Streamlit app needs
-# to run from a fresh clone: the processed dataset and the comparison
-# table. Re-run main.py and commit them again if preprocessing changes.
+# Generated files are ignored, EXCEPT the files the Streamlit app needs
+# to run from a fresh clone and the audit labels the notebook and main.py
+# read: the processed dataset, the comparison table, and the audited
+# rating-4 labels. Re-run main.py and commit them again if preprocessing
+# changes, and re-run the audit if the split changes.
 data/processed/*
 !data/processed/dataset.csv
+!data/processed/rating4_audit_labels.csv
 outputs/*
 !outputs/metrics.json
 !outputs/comparison.csv

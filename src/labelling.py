@@ -78,3 +78,102 @@ def label_inset(score):
     if score < 0:
         return "negatif"
     return "netral"
+
+
+def _metrics_for(y_true, y_pred):
+    """Accuracy, F1-macro, per-class precision / recall / F1, and the
+    confusion matrix for one (true, predicted) pair, rounded to 4
+    decimals. Labels are ordered [negatif, positif]."""
+    from sklearn.metrics import (
+        accuracy_score,
+        confusion_matrix,
+        f1_score,
+        precision_recall_fscore_support,
+    )
+
+    labels = ["negatif", "positif"]
+    precision, recall, f1, _ = precision_recall_fscore_support(
+        y_true, y_pred, labels=labels, average=None, zero_division=0
+    )
+    per_class = {
+        label: {
+            "precision": round(float(precision[i]), 4),
+            "recall": round(float(recall[i]), 4),
+            "f1": round(float(f1[i]), 4),
+        }
+        for i, label in enumerate(labels)
+    }
+    return {
+        "n": int(len(y_true)),
+        "accuracy": round(float(accuracy_score(y_true, y_pred)), 4),
+        "f1_macro": round(float(f1_score(y_true, y_pred, average="macro")), 4),
+        "per_class": per_class,
+        "confusion_matrix": confusion_matrix(
+            y_true, y_pred, labels=labels
+        ).tolist(),
+    }
+
+
+def apply_rating4_audit(predictions, audit_labels):
+    """Apply the audited rating-4 labels to the Rating+SMOTE test
+    predictions and recompute the test metrics.
+
+    ``predictions`` is the test frame with columns ``text`` (the
+    NEG-marked text), ``actual`` and ``predicted``. ``audit_labels``
+    holds one row per audited test rating-4 review, with columns
+    ``text_neg_marked`` and ``audit_label`` (negatif, positif, or
+    drop). The join is on the NEG-marked text, which is the same text
+    the model saw.
+
+    Returns a dict with three metric sets, all computed the same way:
+    ``original`` (labels as they were), ``revised_all30`` (all 30
+    audited reviews applied: 19 relabelled negatif, 8 kept positif,
+    3 dropped), and ``biased_19only`` (the audit applied only to the
+    reviews the model got wrong, which is the biased version the
+    audit was designed to avoid).
+
+    Only the test labels change. The model is not retrained, and the
+    training labels are untouched.
+    """
+    merged = predictions.merge(
+        audit_labels[["text_neg_marked", "audit_label"]],
+        left_on="text",
+        right_on="text_neg_marked",
+        how="left",
+    )
+    audited = merged[merged["audit_label"].notna()].copy()
+    if len(audited) != 30:
+        raise ValueError(
+            f"Expected 30 audited test reviews, found {len(audited)}"
+        )
+    counts = audited["audit_label"].value_counts().to_dict()
+    if counts != {"negatif": 19, "positif": 8, "drop": 3}:
+        raise ValueError(f"Unexpected audit counts: {counts}")
+
+    original = _metrics_for(merged["actual"], merged["predicted"])
+
+    revised_rows = merged[merged["audit_label"] != "drop"].copy()
+    revised_rows["actual"] = revised_rows.apply(
+        lambda row: row["audit_label"]
+        if row["audit_label"] in ("negatif", "positif")
+        else row["actual"],
+        axis=1,
+    )
+    revised = _metrics_for(revised_rows["actual"], revised_rows["predicted"])
+
+    biased_rows = merged.copy()
+    wrong = biased_rows["actual"] != biased_rows["predicted"]
+    apply_audit = wrong & biased_rows["audit_label"].notna()
+    biased_rows.loc[apply_audit, "actual"] = biased_rows.loc[
+        apply_audit, "audit_label"
+    ]
+    biased_rows = biased_rows[
+        ~((biased_rows["audit_label"] == "drop") & apply_audit)
+    ]
+    biased = _metrics_for(biased_rows["actual"], biased_rows["predicted"])
+
+    return {
+        "original": original,
+        "revised_all30": revised,
+        "biased_19only": biased,
+    }

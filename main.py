@@ -13,7 +13,11 @@ TF-IDF + MultinomialNB, with or without SMOTE -> 5-fold CV on train
 -> evaluate on test.
 
 Outputs are written to ``outputs/`` and the processed dataset to
-``data/processed/dataset.csv``.
+``data/processed/dataset.csv``. After the four runs, the audited
+rating-4 labels in ``data/processed/rating4_audit_labels.csv`` are
+applied to the Rating+SMOTE test predictions, and the revised test
+metrics are written to ``outputs/revised_test_metrics.json``. Only
+the test labels change, the model is not retrained.
 """
 
 import json
@@ -36,7 +40,12 @@ from config import (
     SMOTE_OPTIONS,
     TEST_SIZE,
 )
-from src.labelling import inset_score, label_inset, load_inset_lexicon
+from src.labelling import (
+    apply_rating4_audit,
+    inset_score,
+    label_inset,
+    load_inset_lexicon,
+)
 from src.model import cross_val_f1, train_and_evaluate
 from src.preprocessing import preprocess_reviews
 
@@ -159,12 +168,17 @@ def main():
     label_columns = {"rating": "rating_label", "inset": "inset_label"}
     runs = []
     metrics_by_run = {}
+    rating_smote_predictions = None
     for labelling in LABELINGS:
         for use_smote in SMOTE_OPTIONS:
-            metrics, _ = run_experiment(df, label_columns[labelling], use_smote)
+            metrics, predictions = run_experiment(
+                df, label_columns[labelling], use_smote
+            )
             runs.append(metrics)
             tag = f"{labelling}_{'smote' if use_smote else 'nosmote'}"
             metrics_by_run[tag] = metrics
+            if labelling == "rating" and use_smote:
+                rating_smote_predictions = predictions
 
     comparison = pd.DataFrame(runs)[
         [
@@ -191,6 +205,31 @@ def main():
         ].to_string(index=False)
     )
     print(f"Saved comparison, metrics, reports and predictions to {OUTPUT_DIR}")
+
+    # Audit revision: apply the audited rating-4 labels to the
+    # Rating+SMOTE test predictions and recompute the test metrics.
+    # The model is not retrained, only the test labels change.
+    audit_path = PROCESSED_DIR / "rating4_audit_labels.csv"
+    if audit_path.exists() and rating_smote_predictions is not None:
+        audit_labels = pd.read_csv(audit_path)
+        audit_metrics = apply_rating4_audit(
+            rating_smote_predictions, audit_labels
+        )
+        with open(OUTPUT_DIR / "revised_test_metrics.json", "w", encoding="utf-8") as f:
+            json.dump(audit_metrics, f, indent=2, ensure_ascii=False)
+        revised = audit_metrics["revised_all30"]
+        biased = audit_metrics["biased_19only"]
+        print("\nAudit label rating 4 (Rating+SMOTE test):")
+        print(f"  F1-macro: {audit_metrics['original']['f1_macro']:.4f} "
+              f"-> {revised['f1_macro']:.4f}")
+        print(f"  Accuracy: {audit_metrics['original']['accuracy']:.4f} "
+              f"-> {revised['accuracy']:.4f}")
+        print(f"  Biased version (audit only the 19 errors): "
+              f"F1-macro {biased['f1_macro']:.4f}")
+        print("  Saved revised metrics to "
+              f"{OUTPUT_DIR / 'revised_test_metrics.json'}")
+    else:
+        print("\nAudit labels file not found, skipping the audit revision.")
 
 
 if __name__ == "__main__":

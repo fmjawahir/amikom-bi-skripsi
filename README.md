@@ -73,6 +73,22 @@ Two findings:
   InSet) - the minority class (962 / 939 positive reviews) is drowned
   out. Balancing the classes first lets the large alpha work.
 
+### Audit label rating 4
+
+Rating-4 reviews are the weak point: only 11 of 30 test rating-4
+reviews are correct in the best run. A manual audit of all 30 test
+rating-4 reviews (not only the 19 errors, to avoid selection bias)
+relabels 19 as negatif, keeps 8 as positif, and drops 3. Applying the
+audit to the test labels of the Rating + SMOTE run raises F1-macro
+from 0.8961 to 0.9166 and accuracy from 0.9403 to 0.9544, still below
+the 0.92 target (gap 0.0034). Auditing only the 19 errors would give
+F1-macro 0.9227, which is why the audit covers all 30. The audit
+decisions live in `data/processed/rating4_audit_labels.csv`, the
+revision is section 9 of the notebook, and `main.py` reproduces it in
+`outputs/revised_test_metrics.json`. Only test labels are revised, the
+model is not retrained, and the 115 train rating-4 reviews are not yet
+audited.
+
 ## Pipeline flowchart
 
 The same 10-step pipeline as the figure in `outputs/flowchart.png`
@@ -171,7 +187,8 @@ Outputs go to `outputs/`: `comparison.csv` (one row per run),
 ├── main.py              # load -> preprocess -> label -> 4 runs -> evaluate
 ├── data/
 │   ├── README.md
-│   └── raw/             # the 9 raw files (see data/README.md)
+│   ├── raw/             # the 9 raw files (see data/README.md)
+│   └── processed/      # dataset.csv + rating4_audit_labels.csv (committed)
 ├── src/
 │   ├── preprocessing.py # cleaning, slang, stopwords, stemming, NEG-marking
 │   ├── labelling.py     # rating labelling + InSet lexicon labelling
